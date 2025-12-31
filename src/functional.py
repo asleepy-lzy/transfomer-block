@@ -2,7 +2,7 @@ from typing import Tuple, Optional
 
 import torch
 import torch.nn.functional as F
-
+from .utils import generate_mask
 
 def matmul_with_importance(
     input: torch.Tensor,
