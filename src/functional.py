@@ -33,6 +33,11 @@ def matmul_with_importance(
     """
     raise NotImplementedError("TODO: Assignment1 - Task3")
 
+def rotate_half(x: torch.Tensor) -> torch.Tensor:
+    """Rotates half the hidden dims of the input."""
+    x1 = x[..., : x.shape[-1] // 2]
+    x2 = x[..., x.shape[-1] // 2 :]
+    return torch.cat((-x2, x1), dim=-1)
 
 def apply_rotary_pos_emb(
     input: torch.Tensor, 
@@ -49,4 +54,11 @@ def apply_rotary_pos_emb(
     Returns:
         output(torch.Tensor): embedded output tensor, with shape: [batch_size, seq_len, num_heads, head_dim]
     """
-    raise NotImplementedError("TODO: Assignment2 - Task4")
+    # raise NotImplementedError("TODO: Assignment1 - Task3")
+    
+    cos = cos.unsqueeze(1).unsqueeze(0)  # shape: (1, s, 1, hd)
+    sin = sin.unsqueeze(1).unsqueeze(0)  # shape: (1, s, 1, hd)
+
+    # apply rotary pos emb to get the embedded output with shape: (1, s, 1, hd)
+    output = (input * cos) + (rotate_half(input) * sin)
+    return output
